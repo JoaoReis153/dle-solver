@@ -3,13 +3,16 @@
 # clear console
 clear
 
+VENV="myenv"
+PYTHON="python3"
+
 # create VE when missing
-if [ ! -d "myenv" ]; then
-    python3 -m venv myenv
+if [ ! -d "$VENV" ]; then
+    $PYTHON -m venv $VENV
 fi
 
 # activate VE
-source myenv/bin/activate
+source $VENV/bin/activate
 
 # install packages from requirements.txt
 pip install -r requirements.txt
@@ -18,7 +21,7 @@ pip install -r requirements.txt
 clear
 
 echo "Select URLs to load database by ID (space-separated):"
-python3 -c "from url_registry import format_url_list; print(format_url_list())"
+$PYTHON -c "from url_registry import format_url_list; print(format_url_list())"
 echo
 
 if [ -t 0 ]; then
@@ -31,9 +34,9 @@ fi
 
 if [ -z "$raw_ids" ]; then
     echo "No IDs provided, loading all URLs."
-    python3 ./load.py
+    $PYTHON ./load.py
 else
     read -r -a selected_ids <<< "$raw_ids"
     echo "Selected IDs: ${selected_ids[*]}"
-    python3 ./load.py "${selected_ids[@]}"
+    $PYTHON ./load.py "${selected_ids[@]}"
 fi
