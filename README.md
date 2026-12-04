@@ -65,6 +65,7 @@ Behavior:
 - valid IDs are loaded
 - invalid IDs are ignored
 - empty input loads all URLs
+- if a database was updated less than 1 day ago, it asks whether to load it anyway
 
 ## Optional direct commands
 

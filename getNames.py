@@ -30,6 +30,22 @@ GREEN = '\033[32m'
 RESET = '\033[0m'
 
 
+def _confirm_reload():
+    while True:
+        try:
+            answer = input("    Proceed with the load anyway? [y/N]: ").strip().lower()
+        except EOFError:
+            print()
+            return False
+
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("", "n", "no"):
+            return False
+
+        print("    Please answer 'y' or 'n'.")
+
+
 def get_file(site):
 
     # Construct the file path
@@ -49,8 +65,10 @@ def get_file(site):
         and datetime.now() - last_updated < timedelta(days=1)
         and len(data_lines) >= 10
     ):
-        print("Aborting operation. File was updated less than 1 day ago.")
-        return None
+        print("File was updated less than 1 day ago.")
+        if not _confirm_reload():
+            print("Aborting operation.")
+            return None
 
     return file
 
