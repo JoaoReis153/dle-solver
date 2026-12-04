@@ -48,7 +48,9 @@ Behavior:
 - valid IDs are used
 - invalid IDs are ignored
 - empty input runs all URLs
-- before solving, it shows the last modified time of each database file
+- before solving, it shows the last updated date from the first line of each database file
+- if a database file has no valid date on its first line, it asks whether to run the load now or run as is
+- if the database is more than 2 weeks old, it warns that new champions may have been released and offers the load prompt
 
 ### 2) Refresh/load databases
 

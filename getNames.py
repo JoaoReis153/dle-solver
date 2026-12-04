@@ -12,7 +12,14 @@ from selenium.webdriver.chrome.service import Service
 from selenium.common.exceptions import TimeoutException, StaleElementReferenceException, ElementNotInteractableException, NoSuchElementException, NoSuchWindowException, WebDriverException
 from datetime import datetime, timedelta
 
-from utils import getFileFromLink, newDriver, removePopUp
+from utils import (
+    getFileFromLink,
+    newDriver,
+    removePopUp,
+    read_database_lines,
+    read_last_updated,
+    write_database_with_date,
+)
 
 
 start_time = time.time()
@@ -30,24 +37,21 @@ def get_file(site):
     # If the database file does not exist yet, fetch and create it.
     if not file.exists():
         return file
-    
-    # Get last modified time
-    last_modified = datetime.fromtimestamp(file.stat().st_mtime)
 
-
-    with open(file, "r", encoding="utf-8") as f:
-        count = 0
-        for i, line in enumerate(f):
-            if i >= 10:
-                break
-            count += 1
+    # Get the last updated time from the first line of the file.
+    last_updated = read_last_updated(file)
+    data_lines = read_database_lines(file)
 
     # Check if updated less than 1 day ago
-    if datetime.now() - last_modified < timedelta(days=1) and count >= 10:
+    if (
+        last_updated is not None
+        and datetime.now() - last_updated < timedelta(days=1)
+        and len(data_lines) >= 10
+    ):
         print("Aborting operation. File was updated less than 1 day ago.")
-        return;
+        return None
 
-    return file;
+    return file
 
 def write_database(site):
 
@@ -139,8 +143,7 @@ def fetchInfo(driver, wait, file):
 
     print()
     print("Writing in the file...")
-    with open(file, 'w') as f:
-        f.write("\n".join(infos))
+    write_database_with_date(file, infos)
 
     backup_file = file.with_name(file.name + ".old")
     if backup_file.exists():

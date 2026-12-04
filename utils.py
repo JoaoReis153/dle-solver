@@ -5,6 +5,7 @@ import os
 import math
 import random
 import sys
+from datetime import datetime
 from urllib.parse import urlparse
 
 from selenium import webdriver
@@ -18,6 +19,54 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 import os
 import sys
+
+LAST_UPDATED_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+
+def parse_last_updated(value):
+    if not value:
+        return None
+
+    value = value.strip().lstrip("\ufeff")
+    if not value:
+        return None
+
+    try:
+        return datetime.strptime(value, LAST_UPDATED_FORMAT)
+    except ValueError:
+        return None
+
+
+def read_last_updated(file_path):
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            first_line = f.readline()
+    except (OSError, UnicodeError):
+        return None
+
+    return parse_last_updated(first_line)
+
+
+def format_last_updated(date_time=None):
+    return (date_time or datetime.now()).strftime(LAST_UPDATED_FORMAT)
+
+
+def read_database_lines(file_path):
+    with open(file_path, "r", encoding="utf-8") as f:
+        lines = f.read().splitlines()
+
+    if lines and parse_last_updated(lines[0]) is not None:
+        return lines[1:]
+
+    return lines
+
+
+def write_database_with_date(file_path, lines):
+    date_line = format_last_updated()
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(date_line + "\n")
+        f.write("\n".join(lines))
+
 
 def getFileFromLink(url):
 
