@@ -1,24 +1,8 @@
 #!/usr/bin/env bash
 
-# clear console
-clear
+set -e
 
-VENV="myenv"
-PYTHON="python3"
-
-# create VE when missing
-if [ ! -d "$VENV" ]; then
-    $PYTHON -m venv $VENV
-fi
-
-# activate VE
-source $VENV/bin/activate
-
-# install packages from requirements.txt
-pip install -r requirements.txt
-
-# clear the terminal
-clear
+source ./setup.sh
 
 echo "Select URLs to load database by ID (space-separated):"
 $PYTHON -c "from url_registry import format_url_list; print(format_url_list())"
