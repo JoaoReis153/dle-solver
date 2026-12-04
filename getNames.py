@@ -13,6 +13,7 @@ from selenium.common.exceptions import TimeoutException, StaleElementReferenceEx
 from datetime import datetime, timedelta
 
 from utils import (
+    clickGuessButton,
     getFileFromLink,
     newDriver,
     removePopUp,
@@ -225,11 +226,9 @@ def spamNames(driver, data,  site, wait, winnerName = "", spamNamesRate = 0):
                 input_element = wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@class='IZ-select__input-wrap']//input")))
                 input_element.send_keys(name)
 
-                send_button = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "guess-button")))
-
                 wait.until(EC.invisibility_of_element((By.CLASS_NAME, "tooltip-inner")))
 
-                send_button.click()
+                clickGuessButton(driver, wait)
 
                 time.sleep(spamNamesRate)
 

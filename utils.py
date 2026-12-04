@@ -16,7 +16,12 @@ from selenium.webdriver.firefox.options import Options
 from webdriver_manager.firefox import GeckoDriverManager
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, NoSuchElementException
+from selenium.common.exceptions import (
+    ElementClickInterceptedException,
+    NoSuchElementException,
+    TimeoutException,
+    WebDriverException,
+)
 import os
 import sys
 
@@ -100,9 +105,7 @@ def sendGuess(driver, input_element, guess, answer):
     input_element.send_keys(guess)
     time.sleep(1)
     wait = WebDriverWait(driver, 10)
-    send_button = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "guess-button")))
-    #wait.until(EC.invisibility_of_element((By.CLASS_NAME, "tooltip-inner")))
-    send_button.click()
+    clickGuessButton(driver, wait)
     time.sleep(1)
 
 
@@ -234,18 +237,61 @@ def newDriver(site="https://www.google.com/", waitTime = 2, headless = False):
 
 
 
+POPUP_SELECTORS = (
+    ".fc-cta-consent",
+    ".fc-button-label",
+    ".modal-button",
+)
+
+
+def dismissPopUp(driver):
+    for selector in POPUP_SELECTORS:
+        try:
+            elements = driver.find_elements(By.CSS_SELECTOR, selector)
+        except WebDriverException:
+            continue
+
+        for element in elements:
+            try:
+                if not element.is_displayed():
+                    continue
+                element.click()
+                return True
+            except WebDriverException:
+                try:
+                    driver.execute_script("arguments[0].click();", element)
+                    return True
+                except WebDriverException:
+                    continue
+
+    return False
+
+
 def removePopUp(driver, wait):
-    try:
-        pop_up_button = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "fc-button-label")))
-        pop_up_button.click()
-    except TimeoutException:
-        pass
+    for selector in POPUP_SELECTORS:
+        try:
+            WebDriverWait(driver, 1).until(
+                EC.element_to_be_clickable((By.CSS_SELECTOR, selector))
+            )
+        except TimeoutException:
+            continue
+
+        if dismissPopUp(driver):
+            return
+
+
+def clickGuessButton(driver, wait):
+    send_button = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "guess-button")))
 
     try:
-        pop_up_button = WebDriverWait(driver, 1).until(EC.element_to_be_clickable((By.CLASS_NAME, "modal-button")))
-        pop_up_button.click()
-    except TimeoutException:
-        pass
+        send_button.click()
+    except ElementClickInterceptedException:
+        dismissPopUp(driver)
+        send_button = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "guess-button")))
+        try:
+            send_button.click()
+        except ElementClickInterceptedException:
+            driver.execute_script("arguments[0].click();", send_button)
 
 
 
