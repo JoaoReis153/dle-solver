@@ -38,7 +38,7 @@ def get_solution(options, driver, wait, url, arcList = [], FIRSTGUESS = ""):
 
         attrsLen = db.getAttributesLength()
 
-        removePopUp(driver, wait)
+        removePopUp(driver)
         
         input_element = wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@class='IZ-select__input-wrap']//input")))
         input_element.clear()

@@ -229,7 +229,7 @@ def newDriver(site="https://www.google.com/", waitTime = 2, headless = False):
     driver.get(site)
     wait = WebDriverWait(driver, waitTime)
 
-    removePopUp(driver, wait)
+    removePopUp(driver)
     
     print("Pop-up removed")
     
@@ -267,7 +267,7 @@ def dismissPopUp(driver):
     return False
 
 
-def removePopUp(driver, wait):
+def removePopUp(driver):
     for selector in POPUP_SELECTORS:
         try:
             WebDriverWait(driver, 1).until(

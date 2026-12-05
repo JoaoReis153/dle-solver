@@ -90,17 +90,17 @@ def write_database(site):
 
     options, driver, wait = newDriver(site)
 
-    removePopUp(driver, wait)
+    removePopUp(driver)
 
     namesData = fetchAllNames(driver, wait)
 
     driver = spamNames(driver, namesData, site, wait)
 
-    fetchInfo(driver, wait, file)
+    fetchInfo(driver, file)
 
     driver.quit()
 
-def fetchInfo(driver, wait, file):
+def fetchInfo(driver, file):
     print("-> Fetching data\n")
     time.sleep(1)
     championsInfoList = driver.find_elements(By.CSS_SELECTOR, ".classic-answer")
