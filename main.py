@@ -2,7 +2,7 @@ import sys
 from datetime import datetime, timedelta
 
 from getSolution import get_solution
-from url_registry import get_selected_entries
+from url_registry import resolve_selection
 from utils import (
     format_last_updated,
     getFileFromLink,
@@ -61,7 +61,7 @@ def _print_database_status(url_id, url):
     if not file_path.exists():
         print(f"[{url_id}] {url}")
         print(f"    Database file missing: {file_path.name}")
-        print("    Run ./load.sh to create or update this database file.")
+        print("    Run `make load` to create or update this database file.")
         return False
 
     print(f"[{url_id}] {url}")
@@ -92,7 +92,7 @@ def _print_database_status(url_id, url):
 
 
 def run(selected_ids=None):
-    selected_entries = get_selected_entries(selected_ids or [])
+    selected_entries = resolve_selection(selected_ids)
 
     if not selected_entries:
         print("No valid URL IDs were provided. Nothing to run.")

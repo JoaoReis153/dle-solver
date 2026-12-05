@@ -30,3 +30,31 @@ def get_selected_entries(raw_ids):
             selected_entries.append((url_id, URLS_BY_ID[url_id]))
 
     return selected_entries
+
+
+def prompt_selection():
+    print(format_url_list())
+    print()
+
+    while True:
+        try:
+            raw_ids = input("IDs (space-separated, required): ").split()
+        except EOFError:
+            print()
+            return []
+
+        if not raw_ids:
+            print("Please select at least one URL.")
+            continue
+
+        selected_entries = get_selected_entries(raw_ids)
+        if selected_entries:
+            return selected_entries
+
+        print("No valid IDs selected. Try again.")
+
+
+def resolve_selection(raw_ids=None):
+    if raw_ids:
+        return get_selected_entries(raw_ids)
+    return prompt_selection()

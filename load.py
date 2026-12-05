@@ -1,11 +1,11 @@
 import sys
 
 from getNames import write_database
-from url_registry import get_selected_entries
+from url_registry import resolve_selection
 
 
 def run(selected_ids=None):
-    selected_entries = get_selected_entries(selected_ids or [])
+    selected_entries = resolve_selection(selected_ids)
 
     if not selected_entries:
         print("No valid URL IDs were provided. Nothing to load.")
