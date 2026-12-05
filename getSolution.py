@@ -9,7 +9,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.common.exceptions import NoSuchWindowException, WebDriverException
 from BaseClasses import Database
 from utils import getFileFromLink, processGuess, sendGuess, colorsAllGreen, newDriver, removePopUp, read_database_lines
-from test import getBestGuess
+from strategy import getBestGuess
 from BaseClasses import Champion
 
 def get_solution(options, driver, wait, url, arcList = [], FIRSTGUESS = ""):
