@@ -80,7 +80,7 @@ def getFileFromLink(url):
 
     fileName = getFileNameFromLink(url)
 
-    return Path(current_dir + "/Files/" + fileName)
+    return Path(current_dir) / "data" / fileName
 
 def getFileNameFromLink(url):
     # Extract the part between '//' and the first '.'
