@@ -22,6 +22,4 @@ if [ ! -f "$MARKER" ] || [ requirements.txt -nt "$MARKER" ]; then
     echo "Installing dependencies..."
     python -m pip install -r requirements.txt
     touch "$MARKER"
-else
-    echo "Dependencies already installed."
 fi
