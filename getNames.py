@@ -29,6 +29,32 @@ RED = '\033[31m'
 GREEN = '\033[32m'
 RESET = '\033[0m'
 
+# Name excluded
+ATTRIBUTE_COUNT = {
+    "dotadle": 7,
+    "loldle": 7,
+    "narutodle": 7,
+    "onepiecedle": 8,
+    "pokedle": 7,
+    "smashdle": 7,
+}
+
+# Image keywords used for icon-only attribute squares.
+IMAGE_KEYWORDS = ("Armament", "Observation", "Conqueror", "base64")
+
+
+def build_champion_row(name, attributes, expected=None):
+    parts = [name] + attributes
+
+    if expected is not None:
+        while len(parts) > expected + 1 and parts[1] == "":
+            del parts[1]
+
+        if len(parts) != expected + 1:
+            return None
+
+    return ":".join(parts).replace("\n", " ")
+
 
 def _confirm_reload():
     while True:
@@ -105,6 +131,7 @@ def fetchInfo(driver, file):
     time.sleep(1)
     championsInfoList = driver.find_elements(By.CSS_SELECTOR, ".classic-answer")
 
+    expected = ATTRIBUTE_COUNT.get(file.stem)
     infos = []
 
     for championInfo in championsInfoList:
@@ -113,50 +140,39 @@ def fetchInfo(driver, file):
 
         nameElement = championInfo.find_element(By.CSS_SELECTOR, ".square-container .square .champion-icon-name")
 
+        name = nameElement.get_attribute("textContent").strip()
 
-        info = nameElement.get_attribute("textContent").strip() 
+        print(name)
 
-        print(info)
-
-        info += ":"
-
+        attributes = []
         for square in attributes_squares:
-            # Extract text from each 'square' which might contain the attribute information
+            if not square.is_displayed():
+                continue
 
+            if square.find_elements(By.CSS_SELECTOR, ".champion-icon-name"):
+                continue
 
             square_text = square.text.strip()
 
-            if(square_text != ""):
-                    info += square_text + ":"
-            else:
-                try:
-                    images = square.find_elements(By.TAG_NAME, "img")
-                    #.get_attribute("src")
+            if square_text:
+                attributes.append(square_text)
+                continue
 
-                    keywords = ["Armament", "Observation", "Conqueror", "base64"]
-                    owns = []
-                    for keyword in keywords:
-                        for image in images:
-                            image_src = image.get_attribute("src")
-                            if keyword in image_src:
-                                owns.append(keyword)
+            owns = []
+            for image in square.find_elements(By.TAG_NAME, "img"):
+                image_src = image.get_attribute("src") or ""
+                for keyword in IMAGE_KEYWORDS:
+                    if keyword in image_src and keyword not in owns:
+                        owns.append(keyword)
 
+            attributes.append(",".join(owns))
 
-                    info += ",".join(owns) + ":"
+        row = build_champion_row(name, attributes, expected)
+        if row is None:
+            print(f"  ! Skipping {name}: expected {expected} attributes, got {len(attributes)}")
+            continue
 
-
-                except:
-                    pass
-
-
-        info = info.split(":")
-        if len(info) > 9:
-            del info[1]
-        info = ":".join(info)
-
-
-
-        infos.append(info[:-1].replace("\n", " "))
+        infos.append(row)
 
     infos.sort()
 
