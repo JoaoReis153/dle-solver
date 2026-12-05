@@ -20,34 +20,41 @@ brew install geckodriver
 From the project root:
 
 ```bash
-chmod +x start.sh load.sh
+make setup
 ```
 
-Both scripts will:
+This will:
 
-- create `myenv` if missing
-- activate `myenv`
+- create `venv` if missing
 - install dependencies from `requirements.txt`
+
+`make run` and `make load` also run setup automatically when needed.
 
 ## Main workflows
 
 ### 1) Run solver
 
 ```bash
-./start.sh
+make run
 ```
 
-You will see a list of URL IDs and can input multiple IDs like:
+You will see a list of URL IDs and must input at least one, for example:
 
 ```text
 1 2 4
+```
+
+To skip the prompt, pass the IDs directly:
+
+```bash
+make run IDS="1 2 4"
 ```
 
 Behavior:
 
 - valid IDs are used
 - invalid IDs are ignored
-- empty input runs all URLs
+- at least one valid ID is required
 - before solving, it shows the last updated date from the first line of each database file
 - if a database file has no valid date on its first line, it asks whether to run the load now or run as is
 - if the database is more than 2 weeks old, it warns that new champions may have been released and offers the load prompt
@@ -55,16 +62,20 @@ Behavior:
 ### 2) Refresh/load databases
 
 ```bash
-./load.sh
+make load
 ```
 
-You will see the same URL ID list and can choose which databases to refresh.
+You will see the same URL ID list and must choose which databases to refresh. To skip the prompt:
+
+```bash
+make load IDS="1 2 4"
+```
 
 Behavior:
 
 - valid IDs are loaded
 - invalid IDs are ignored
-- empty input loads all URLs
+- at least one valid ID is required
 - if a database was updated less than 1 day ago, it asks whether to load it anyway
 
 ## Optional direct commands
@@ -81,7 +92,7 @@ Refresh databases directly:
 python3 load.py 1 2
 ```
 
-Run all by omitting IDs:
+Run interactively (prompts for IDs):
 
 ```bash
 python3 main.py
@@ -91,5 +102,5 @@ python3 load.py
 ## Troubleshooting
 
 - If Selenium fails to start Firefox, verify geckodriver path in `utils.py`.
-- If a database file is missing, run `./load.sh` first.
-- If dependencies are missing, rerun `./start.sh` or `./load.sh` to reinstall requirements.
+- If a database file is missing, run `make load` first.
+- If dependencies are missing, rerun `make setup`.

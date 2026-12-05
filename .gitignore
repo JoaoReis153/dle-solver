@@ -60,9 +60,6 @@ coverage.xml
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# myenv
-myenv/
-
 # dotenv
 .env
 
@@ -76,7 +73,8 @@ myenv/
 pylint-report.txt
 pylint-global.txt
 
-# .venv directory
+# virtual environments
+venv/
 .venv/
 
 # Cython debug symbols
