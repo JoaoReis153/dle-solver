@@ -4,16 +4,9 @@ Automation scripts to solve multiple "-dle" guessing games using Selenium.
 
 ## Requirements
 
-- macOS (tested)
 - Python 3.10+
 - Firefox installed
-- geckodriver available at `/opt/homebrew/bin/geckodriver`
 
-Install geckodriver (Homebrew example):
-
-```bash
-brew install geckodriver
-```
 
 ## First-time setup
 
@@ -101,6 +94,6 @@ python3 refresh.py
 
 ## Troubleshooting
 
-- If Selenium fails to start Firefox, verify geckodriver path in `utils.py`.
+- If Selenium fails to start Firefox, ensure Firefox is installed.
 - If a database file is missing, run `make load` first.
 - If dependencies are missing, rerun `make setup`.

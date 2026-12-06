@@ -11,10 +11,7 @@ from urllib.parse import urlparse
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium import webdriver
-from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.firefox.options import Options
-from webdriver_manager.firefox import GeckoDriverManager
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import (
@@ -238,17 +235,12 @@ def newDriver(site="https://www.google.com/", waitTime = 2, headless = False):
     if headless:
         options.add_argument("--headless")
     
-    # Firefox equivalents for Chrome options
+    # Firefox preferences
     options.set_preference("network.http.phishy-userpass-length", 255)
     options.set_preference("security.tls.insecure.fallback_host", True)
     options.set_preference("logging.config", "")  # Disable logging
-    
-    service = Service("/opt/homebrew/bin/geckodriver") 
 
-    driver = webdriver.Firefox(
-        service=service,
-        options=options
-    )
+    driver = webdriver.Firefox(options=options)
     
     print("Loading the page...")
 
