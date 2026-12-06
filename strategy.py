@@ -1,5 +1,5 @@
 from utils import getFileFromLink, read_database
-from BaseClasses import Champion, Database, convert_to_base_unit
+from models import Champion, Database, convert_to_base_unit
 import re 
 from collections import defaultdict
 import math

@@ -1,8 +1,8 @@
 import sys
 from datetime import datetime, timedelta
 
-from getSolution import get_solution
-from url_registry import resolve_selection
+from solver import get_solution
+from sites import resolve_selection
 from utils import (
     format_last_updated,
     getFileFromLink,
@@ -41,7 +41,7 @@ def _prompt_run_load(message):
 
 def _load_database(url, file_path):
     print("    Running load...")
-    from getNames import write_database
+    from scraper import write_database
 
     write_database(url)
 

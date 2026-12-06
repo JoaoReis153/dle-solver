@@ -1,7 +1,7 @@
 import sys
 
-from getNames import write_database
-from url_registry import resolve_selection
+from scraper import write_database
+from sites import resolve_selection
 
 
 def run(selected_ids=None):

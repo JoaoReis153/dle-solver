@@ -18,7 +18,7 @@ run: setup
 	@$(PYTHON) main.py $(IDS)
 
 load: setup
-	@$(PYTHON) load.py $(IDS)
+	@$(PYTHON) refresh.py $(IDS)
 
 clean:
 	rm -rf $(VENV) __pycache__

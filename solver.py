@@ -7,10 +7,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.common.exceptions import NoSuchWindowException, WebDriverException
-from BaseClasses import Database
+from models import Database
 from utils import getFileFromLink, processGuess, sendGuess, colorsAllGreen, newDriver, removePopUp, read_database
 from strategy import getBestGuess
-from BaseClasses import Champion
+from models import Champion
 
 def get_solution(options, driver, wait, url, arcList = [], FIRSTGUESS = ""):
     

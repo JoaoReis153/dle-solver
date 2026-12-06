@@ -89,14 +89,14 @@ python3 main.py 1 2
 Refresh databases directly:
 
 ```bash
-python3 load.py 1 2
+python3 refresh.py 1 2
 ```
 
 Run interactively (prompts for IDs):
 
 ```bash
 python3 main.py
-python3 load.py
+python3 refresh.py
 ```
 
 ## Troubleshooting
