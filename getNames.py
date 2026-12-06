@@ -40,7 +40,17 @@ ATTRIBUTE_COUNT = {
 }
 
 # Image keywords used for icon-only attribute squares.
-IMAGE_KEYWORDS = ("Armament", "Observation", "Conqueror", "base64")
+IMAGE_KEYWORDS = {
+    "Armament": "Armament",
+    "Observation": "Observation",
+    "Conqueror": "Conqueror",
+    "base64": "base64",
+    "EarthType": "Earth",
+    "FireType": "Fire",
+    "LightningType": "Lightning",
+    "WaterType": "Water",
+    "WindType": "Wind",
+}
 
 
 def normalize_attribute(value):
@@ -183,9 +193,9 @@ def fetchInfo(driver, file):
             owns = []
             for image in square.find_elements(By.TAG_NAME, "img"):
                 image_src = image.get_attribute("src") or ""
-                for keyword in IMAGE_KEYWORDS:
-                    if keyword in image_src and keyword not in owns:
-                        owns.append(keyword)
+                for keyword, value in IMAGE_KEYWORDS.items():
+                    if keyword in image_src and value not in owns:
+                        owns.append(value)
 
             attributes.append(",".join(owns))
 

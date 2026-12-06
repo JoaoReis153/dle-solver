@@ -45,10 +45,14 @@ class Database:
         
     def gotRed(self, champion, index):
         champion_attrs = self._getAttributes(champion, index)
+        if not champion_attrs:
+            return
         self.filterChampions(lambda champ: not any(attr in champion_attrs for attr in self._getAttributes(champ, index)))
         
     def gotYellow(self, champion, index):
         champion_attrs = self._getAttributes(champion, index)
+        if not champion_attrs:
+            return
         self.filterChampions(lambda champ: any(attr in champion_attrs for attr in self._getAttributes(champ, index)))
         
     def gotInferior(self, champion, index):
@@ -104,12 +108,16 @@ def convert_to_base_unit(input_str, url):
             'Sabaody Archipelago', 'Amazon Lily', 'Impel Down', 'Return to Sabaody', 'Fish-Man Island',
             'Punk Hazard', 'Dressrosa', 'Zou', 'Whole Cake Island', 'Wano Country'
         ]
-    elif "naruto.lol/classic" in input_str:
+    elif "narutodle.net/classic" in url:
         arcList = [
-            "Prologue", "Chūnin Exams", "Konoha Crush", "Search for Tsunade", "Sasuke Recovery Mission",
-            "Kazekage Rescue Mission", "Tenchi Bridge Reconnaissance Mission", "Akatsuki Suppression Mission",
-            "Itachi Pursuit Mission", "Fated Battle Between Brothers", "Tale of Jiraiya the Gallant",
-            "Pain's Assault", "Five Kage Summit", "Countdown", "Climax", "Kakashi Gaiden",
+            "Prologue", "Chūnin Exams", "Konoha Crush", "Search for Tsunade",
+            "Sasuke Recovery Mission", "Kakashi Gaiden", "Kazekage Rescue Mission",
+            "Tenchi Bridge Reconnaissance Mission", "Akatsuki Suppression Mission",
+            "Itachi Pursuit Mission", "Tale of Jiraiya the Gallant",
+            "Fated Battle Between Brothers", "Pain's Assault", "Five Kage Summit",
+            "Fourth Shinobi World War: Countdown",
+            "Fourth Shinobi World War: Confrontation",
+            "Fourth Shinobi World War: Climax",
             "Birth of the Ten-Tails' Jinchūriki", "Kaguya Ōtsutsuki Strikes"
         ]
 
