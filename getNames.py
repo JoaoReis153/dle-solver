@@ -17,7 +17,7 @@ from utils import (
     getFileFromLink,
     newDriver,
     removePopUp,
-    read_database_lines,
+    read_database,
     read_last_updated,
     write_database_with_date,
 )
@@ -43,17 +43,36 @@ ATTRIBUTE_COUNT = {
 IMAGE_KEYWORDS = ("Armament", "Observation", "Conqueror", "base64")
 
 
-def build_champion_row(name, attributes, expected=None):
-    parts = [name] + attributes
+def normalize_attribute(value):
+    if isinstance(value, list):
+        return value
+    if value is None:
+        return []
+
+    value = str(value).replace("\n", " ").strip()
+    if not value:
+        return []
+
+    parts = [part.strip() for part in value.split(",") if part.strip()]
+    if len(parts) == 1:
+        return parts[0]
+    return parts
+
+
+def build_champion_record(name, attributes, expected=None):
+    parts = [name.strip()] + attributes
 
     if expected is not None:
-        while len(parts) > expected + 1 and parts[1] == "":
+        # Some pages expose textless placeholder columns before the real
+        # attributes (e.g. loldle). Drop them only while there are more
+        # fields than expected.
+        while len(parts) > expected + 1 and not parts[1]:
             del parts[1]
 
         if len(parts) != expected + 1:
             return None
 
-    return ":".join(parts).replace("\n", " ")
+    return [parts[0]] + [normalize_attribute(attr) for attr in parts[1:]]
 
 
 def _confirm_reload():
@@ -81,15 +100,18 @@ def get_file(site):
     if not file.exists():
         return file
 
-    # Get the last updated time from the first line of the file.
+    # Get the last updated time and records from the file.
     last_updated = read_last_updated(file)
-    data_lines = read_database_lines(file)
+    try:
+        records = read_database(file)
+    except (OSError, UnicodeError, ValueError):
+        records = []
 
     # Check if updated less than 1 day ago
     if (
         last_updated is not None
         and datetime.now() - last_updated < timedelta(days=1)
-        and len(data_lines) >= 10
+        and len(records) >= 10
     ):
         print("File was updated less than 1 day ago.")
         if not _confirm_reload():
@@ -132,7 +154,7 @@ def fetchInfo(driver, file):
     championsInfoList = driver.find_elements(By.CSS_SELECTOR, ".classic-answer")
 
     expected = ATTRIBUTE_COUNT.get(file.stem)
-    infos = []
+    records = []
 
     for championInfo in championsInfoList:
 
@@ -167,18 +189,22 @@ def fetchInfo(driver, file):
 
             attributes.append(",".join(owns))
 
-        row = build_champion_row(name, attributes, expected)
-        if row is None:
+        record = build_champion_record(name, attributes, expected)
+        if record is None:
             print(f"  ! Skipping {name}: expected {expected} attributes, got {len(attributes)}")
             continue
 
-        infos.append(row)
+        records.append(record)
 
-    infos.sort()
+    records.sort(key=lambda record: record[0])
+
+    attribute_count = expected
+    if attribute_count is None:
+        attribute_count = len(records[0]) - 1 if records else 0
 
     print()
     print("Writing in the file...")
-    write_database_with_date(file, infos)
+    write_database_with_date(file, records, file.stem, attribute_count)
 
     backup_file = file.with_name(file.name + ".old")
     if backup_file.exists():

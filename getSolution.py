@@ -8,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.common.exceptions import NoSuchWindowException, WebDriverException
 from BaseClasses import Database
-from utils import getFileFromLink, processGuess, sendGuess, colorsAllGreen, newDriver, removePopUp, read_database_lines
+from utils import getFileFromLink, processGuess, sendGuess, colorsAllGreen, newDriver, removePopUp, read_database
 from strategy import getBestGuess
 from BaseClasses import Champion
 
@@ -29,10 +29,14 @@ def get_solution(options, driver, wait, url, arcList = [], FIRSTGUESS = ""):
         
         champions=[]
 
-        content = read_database_lines(file)
+        records = read_database(file)
 
-        for line in content:
-            champions.append(Champion(line.replace(", ", ",")))
+        if not records:
+            print(f"No records found in {file}")
+            return
+
+        for record in records:
+            champions.append(Champion(record))
 
         db = Database(champions, url)
 

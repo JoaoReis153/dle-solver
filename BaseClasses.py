@@ -2,10 +2,23 @@ import re
 import copy
 
 class Champion:
-    def __init__(self, fromString):
-        self.attributes = [attr.split(",") if attr else [] for attr in fromString.split(":")]
-        self.score = sum(len(attr) for attr in self.attributes)
-        self.attributes = [item[0] if len(item) == 1 else item for item in self.attributes]
+    def __init__(self, record):
+        if not isinstance(record, list):
+            raise TypeError(f"Champion record must be a list, got {type(record).__name__}")
+
+        values = [self._attribute_values(value) for value in record]
+        self.score = sum(len(value) for value in values)
+        self.attributes = [value[0] if len(value) == 1 else value for value in values]
+
+    @staticmethod
+    def _attribute_values(value):
+        if isinstance(value, list):
+            return value
+        if value is None or value == "":
+            return []
+        if not isinstance(value, str):
+            value = str(value)
+        return [value]
 
     def __str__(self):
         return f"{self.attributes}"

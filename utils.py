@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import time
 import os
@@ -29,7 +30,7 @@ LAST_UPDATED_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 
 def parse_last_updated(value):
-    if not value:
+    if not isinstance(value, str) or not value:
         return None
 
     value = value.strip().lstrip("\ufeff")
@@ -45,32 +46,57 @@ def parse_last_updated(value):
 def read_last_updated(file_path):
     try:
         with open(file_path, "r", encoding="utf-8") as f:
-            first_line = f.readline()
-    except (OSError, UnicodeError):
+            data = json.load(f)
+    except (OSError, UnicodeError, json.JSONDecodeError):
         return None
 
-    return parse_last_updated(first_line)
+    if not isinstance(data, dict):
+        return None
+
+    return parse_last_updated(data.get("updated"))
 
 
 def format_last_updated(date_time=None):
     return (date_time or datetime.now()).strftime(LAST_UPDATED_FORMAT)
 
 
-def read_database_lines(file_path):
+def read_database(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
-        lines = f.read().splitlines()
+        data = json.load(f)
 
-    if lines and parse_last_updated(lines[0]) is not None:
-        return lines[1:]
+    if not isinstance(data, dict):
+        raise ValueError(f"{file_path}: database must be a JSON object")
 
-    return lines
+    expected = data.get("attributes")
+    if not isinstance(expected, int) or expected < 0:
+        raise ValueError(f"{file_path}: invalid attributes count {expected!r}")
+
+    records = data.get("champions")
+    if not isinstance(records, list):
+        raise ValueError(f"{file_path}: 'champions' must be a JSON array")
+
+    for index, record in enumerate(records, start=1):
+        if not isinstance(record, list):
+            raise ValueError(f"{file_path}: champion {index} must be a JSON array")
+        if len(record) != expected + 1:
+            raise ValueError(
+                f"{file_path}: champion {index}: expected {expected + 1} values, got {len(record)}"
+            )
+
+    return records
 
 
-def write_database_with_date(file_path, lines):
-    date_line = format_last_updated()
+def write_database_with_date(file_path, records, game, attributes, updated=None):
+    data = {
+        "updated": updated or format_last_updated(),
+        "game": game,
+        "attributes": attributes,
+        "champions": records,
+    }
+
     with open(file_path, "w", encoding="utf-8") as f:
-        f.write(date_line + "\n")
-        f.write("\n".join(lines))
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 def getFileFromLink(url):
@@ -84,7 +110,7 @@ def getFileFromLink(url):
 
 def getFileNameFromLink(url):
     # Extract the part between '//' and the first '.'
-    fileName = getNameFromUrl(url) + ".txt"
+    fileName = getNameFromUrl(url) + ".json"
     return fileName
 
 def getNameFromUrl(url):

@@ -1,4 +1,4 @@
-from utils import getFileFromLink
+from utils import getFileFromLink, read_database
 from BaseClasses import Champion, Database, convert_to_base_unit
 import re 
 from collections import defaultdict
@@ -96,14 +96,8 @@ def getGuessColor(answer: Champion, guess: Champion, url):
 url = "https://loldle.net/classic"
 file = getFileFromLink(url)
 
-champions=[]
-
-with open(file, "r") as f:
-    content = (f.read()).split("\n")
-
-for line in content:
-    champions.append(Champion(line.replace(", ", ",")))
-
+records = read_database(file)
+champions = [Champion(record) for record in records]
 db = Database(champions, url)
 
 c1 = db.getChampByName("Zilean")
