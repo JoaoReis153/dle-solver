@@ -1,0 +1,1604 @@
+{
+  "updated": "2026-12-06 23:30:39",
+  "game": "narutodle",
+  "attributes": 7,
+  "champions": [
+    [
+      "A",
+      "Male",
+      "Kumo",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Lightning",
+        "Water"
+      ],
+      "None",
+      "Pain's Assault"
+    ],
+    [
+      "Akamaru",
+      "Male",
+      "Konoha",
+      "None",
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Ao",
+      "Male",
+      "Kiri",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      "Water",
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Asuma Sarutobi",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Fire",
+        "Wind"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Asura Ōtsutsuki",
+      "Male",
+      "None",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Sage",
+      "Five Kage Summit"
+    ],
+    [
+      "Baki",
+      "Male",
+      "Suna",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      "Wind",
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Black Zetsu",
+      "Other",
+      "Akatsuki",
+      "Ninjutsu",
+      [
+        "Dôjutsu",
+        "Nature Transformation"
+      ],
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Jinchūriki",
+      "Sasuke Recovery Mission"
+    ],
+    [
+      "Chiyo",
+      "Female",
+      "Suna",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [],
+      "Medical-nin",
+      "Kazekage Rescue Mission"
+    ],
+    [
+      "Chōji Akimichi",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Chōjūrō",
+      "Male",
+      "Kiri",
+      "Ninjutsu",
+      "None",
+      "Water",
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Chōza Akimichi",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [],
+      "None",
+      "Konoha Crush"
+    ],
+    [
+      "Danzō Shimura",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      [
+        "Dôjutsu",
+        "Nature Transformation"
+      ],
+      [
+        "Earth",
+        "Fire",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Kazekage Rescue Mission"
+    ],
+    [
+      "Darui",
+      "Male",
+      "Kumo",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Deidara",
+      "Male",
+      [
+        "Akatsuki",
+        "Iwa"
+      ],
+      "Ninjutsu",
+      "Nature Transformation",
+      [
+        "Earth",
+        "Lightning"
+      ],
+      [
+        "Mercenary Ninja",
+        "Missing-nin"
+      ],
+      "Kazekage Rescue Mission"
+    ],
+    [
+      "Ebisu",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      "Fire",
+      "None",
+      "Prologue"
+    ],
+    [
+      "Fugaku Uchiha",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu"
+      ],
+      "Dôjutsu",
+      "Fire",
+      "None",
+      "Search for Tsunade"
+    ],
+    [
+      "Fukasaku",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu"
+      ],
+      "None",
+      [
+        "Water",
+        "Wind"
+      ],
+      [
+        "Sage",
+        "Summon"
+      ],
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Gaara",
+      "Male",
+      "Suna",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Earth",
+        "Lightning",
+        "Wind"
+      ],
+      "Jinchūriki",
+      "Chūnin Exams"
+    ],
+    [
+      "Gamabunta",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      "Water",
+      "Summon",
+      "Chūnin Exams"
+    ],
+    [
+      "Gamakichi",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Fire",
+        "Water"
+      ],
+      [
+        "Sage",
+        "Summon"
+      ],
+      "Konoha Crush"
+    ],
+    [
+      "Gamatatsu",
+      "Male",
+      "Konoha",
+      "None",
+      "None",
+      "Water",
+      "Summon",
+      "Search for Tsunade"
+    ],
+    [
+      "Gengetsu Hōzuki",
+      "Male",
+      "Kiri",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water"
+      ],
+      "None",
+      "Fourth Shinobi World War: Confrontation"
+    ],
+    [
+      "Genma Shiranui",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Gyūki",
+      "Other",
+      "Kumo",
+      "Ninjutsu",
+      "None",
+      [],
+      "Tailed Beast",
+      "Pain's Assault"
+    ],
+    [
+      "Hagoromo Ōtsutsuki",
+      "Male",
+      "None",
+      "Ninjutsu",
+      "Dôjutsu",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      [
+        "Jinchūriki",
+        "Sage"
+      ],
+      "Fourth Shinobi World War: Climax"
+    ],
+    [
+      "Haku",
+      "Male",
+      "Kiri",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Water",
+        "Wind"
+      ],
+      "Mercenary Ninja",
+      "Prologue"
+    ],
+    [
+      "Hanzō",
+      "Male",
+      "Ame",
+      "Ninjutsu",
+      "None",
+      "Fire",
+      "None",
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Hashirama Senju",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Sage",
+      "Konoha Crush"
+    ],
+    [
+      "Hayate Gekkō",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Hiashi Hyūga",
+      "Male",
+      "Konoha",
+      "Taijutsu",
+      "Dôjutsu",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Hidan",
+      "Male",
+      [
+        "Akatsuki",
+        "Yu"
+      ],
+      "Ninjutsu",
+      "None",
+      [],
+      "Missing-nin",
+      "Akatsuki Suppression Mission"
+    ],
+    [
+      "Hinata Hyūga",
+      "Female",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Fire",
+        "Lightning"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Hiruzen Sarutobi",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Prologue"
+    ],
+    [
+      "Homura Mitokado",
+      "Male",
+      "Konoha",
+      "None",
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Indra Ōtsutsuki",
+      "Male",
+      "None",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Fire",
+        "Lightning"
+      ],
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Ino Yamanaka",
+      "Female",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Water"
+      ],
+      "Medical-nin",
+      "Chūnin Exams"
+    ],
+    [
+      "Inoichi Yamanaka",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      "Water",
+      "None",
+      "Konoha Crush"
+    ],
+    [
+      "Iruka Umino",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu"
+      ],
+      "None",
+      [
+        "Fire",
+        "Water"
+      ],
+      "None",
+      "Prologue"
+    ],
+    [
+      "Itachi Uchiha",
+      "Male",
+      [
+        "Akatsuki",
+        "Konoha"
+      ],
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Fire",
+        "Water",
+        "Wind"
+      ],
+      "Missing-nin",
+      "Search for Tsunade"
+    ],
+    [
+      "Izuna Uchiha",
+      "Male",
+      "None",
+      [
+        "Genjutsu",
+        "Ninjutsu"
+      ],
+      "Dôjutsu",
+      "Fire",
+      "None",
+      "Fated Battle Between Brothers"
+    ],
+    [
+      "Jiraiya",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Water",
+        "Wind"
+      ],
+      "Sage",
+      "Chūnin Exams"
+    ],
+    [
+      "Jūgo",
+      "Male",
+      [
+        "Akatsuki",
+        "Oto"
+      ],
+      "None",
+      "Body Enhancement",
+      [
+        "Earth",
+        "Water",
+        "Wind"
+      ],
+      "Sage",
+      "Itachi Pursuit Mission"
+    ],
+    [
+      "Kabuto Yakushi",
+      "Male",
+      [
+        "Akatsuki",
+        "Konoha",
+        "Oto"
+      ],
+      [
+        "Genjutsu",
+        "Ninjutsu"
+      ],
+      "Body Enhancement",
+      [
+        "Earth",
+        "Water",
+        "Wind"
+      ],
+      [
+        "Medical-nin",
+        "Missing-nin",
+        "Sage"
+      ],
+      "Chūnin Exams"
+    ],
+    [
+      "Kaguya Ōtsutsuki",
+      "Female",
+      "None",
+      "Ninjutsu",
+      "Dôjutsu",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Kaguya Ōtsutsuki Strikes"
+    ],
+    [
+      "Kakashi Hatake",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Prologue"
+    ],
+    [
+      "Kakuzu",
+      "Male",
+      [
+        "Akatsuki",
+        "Taki"
+      ],
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Missing-nin",
+      "Akatsuki Suppression Mission"
+    ],
+    [
+      "Kankurō",
+      "Male",
+      "Suna",
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Karin",
+      "Female",
+      [
+        "Akatsuki",
+        "Kusa",
+        "Oto"
+      ],
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Water"
+      ],
+      "None",
+      "Itachi Pursuit Mission"
+    ],
+    [
+      "Karui",
+      "Female",
+      "Kumo",
+      "None",
+      "None",
+      "Lightning",
+      "None",
+      "Pain's Assault"
+    ],
+    [
+      "Katsuyu",
+      "Other",
+      "Konoha",
+      "None",
+      "None",
+      [],
+      "Summon",
+      "Search for Tsunade"
+    ],
+    [
+      "Kiba Inuzuka",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      "Earth",
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Killer B",
+      "Male",
+      "Kumo",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Fire",
+        "Lightning",
+        "Water"
+      ],
+      "Jinchūriki",
+      "Fated Battle Between Brothers"
+    ],
+    [
+      "Kimimaro",
+      "Male",
+      "Oto",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Body Enhancement",
+      [],
+      "None",
+      "Sasuke Recovery Mission"
+    ],
+    [
+      "Kisame Hoshigaki",
+      "Male",
+      [
+        "Akatsuki",
+        "Kiri"
+      ],
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Water",
+        "Wind"
+      ],
+      "Missing-nin",
+      "Search for Tsunade"
+    ],
+    [
+      "Koharu Utatane",
+      "Female",
+      "Konoha",
+      "None",
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Konan",
+      "Female",
+      [
+        "Akatsuki",
+        "Ame"
+      ],
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Itachi Pursuit Mission"
+    ],
+    [
+      "Konohamaru Sarutobi",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Fire",
+        "Lightning",
+        "Wind"
+      ],
+      "None",
+      "Prologue"
+    ],
+    [
+      "Kurama",
+      "Other",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Fire",
+        "Wind"
+      ],
+      [
+        "Sage",
+        "Tailed Beast"
+      ],
+      "Prologue"
+    ],
+    [
+      "Kurenai Yūhi",
+      "Female",
+      "Konoha",
+      "Genjutsu",
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Kushina Uzumaki",
+      "Female",
+      [
+        "Konoha",
+        "Uzushio"
+      ],
+      "Ninjutsu",
+      "None",
+      [
+        "Water",
+        "Wind"
+      ],
+      "Jinchūriki",
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Madara Uchiha",
+      "Male",
+      [
+        "Akatsuki",
+        "Konoha"
+      ],
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      [
+        "Dôjutsu",
+        "Nature Transformation"
+      ],
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      [
+        "Jinchūriki",
+        "Missing-nin",
+        "Sage"
+      ],
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Mei Terumī",
+      "Female",
+      "Kiri",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water"
+      ],
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Mifune",
+      "Male",
+      "Land of Iron",
+      "None",
+      "None",
+      [],
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Might Duy",
+      "Male",
+      "Konoha",
+      "Taijutsu",
+      "None",
+      [],
+      "None",
+      "Birth of the Ten-Tails' Jinchūriki"
+    ],
+    [
+      "Might Guy",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Fire",
+        "Lightning"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Mikoto Uchiha",
+      "Female",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [],
+      "None",
+      "Search for Tsunade"
+    ],
+    [
+      "Minato Namikaze",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Fire",
+        "Lightning",
+        "Wind"
+      ],
+      [
+        "Jinchūriki",
+        "Sage"
+      ],
+      "Kakashi Gaiden"
+    ],
+    [
+      "Mito Uzumaki",
+      "Female",
+      [
+        "Konoha",
+        "Uzushio"
+      ],
+      "Ninjutsu",
+      "None",
+      [],
+      "Jinchūriki",
+      "Fourth Shinobi World War: Countdown"
+    ],
+    [
+      "Mū",
+      "Male",
+      "Iwa",
+      "Ninjutsu",
+      "Nature Transformation",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Fourth Shinobi World War: Countdown"
+    ],
+    [
+      "Nagato",
+      "Male",
+      [
+        "Akatsuki",
+        "Ame"
+      ],
+      "Ninjutsu",
+      "Dôjutsu",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Naruto Uzumaki",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      [
+        "Jinchūriki",
+        "Sage"
+      ],
+      "Prologue"
+    ],
+    [
+      "Neji Hyūga",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Earth",
+        "Fire",
+        "Water"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Obito Uchiha",
+      "Male",
+      [
+        "Akatsuki",
+        "Kiri",
+        "Konoha"
+      ],
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      [
+        "Dôjutsu",
+        "Nature Transformation"
+      ],
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      [
+        "Jinchūriki",
+        "Missing-nin"
+      ],
+      "Kakashi Gaiden"
+    ],
+    [
+      "Omoi",
+      "Male",
+      "Kumo",
+      "Ninjutsu",
+      "None",
+      "Lightning",
+      "None",
+      "Pain's Assault"
+    ],
+    [
+      "Orochimaru",
+      "Male",
+      [
+        "Akatsuki",
+        "Konoha",
+        "Oto"
+      ],
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      [
+        "Body Enhancement",
+        "Nature Transformation"
+      ],
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Missing-nin",
+      "Chūnin Exams"
+    ],
+    [
+      "Pakkun",
+      "Male",
+      "Konoha",
+      "None",
+      "None",
+      [],
+      "Summon",
+      "Prologue"
+    ],
+    [
+      "Rin Nohara",
+      "Female",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Fire",
+        "Water"
+      ],
+      [
+        "Jinchūriki",
+        "Medical-nin"
+      ],
+      "Kakashi Gaiden"
+    ],
+    [
+      "Rock Lee",
+      "Male",
+      "Konoha",
+      "Taijutsu",
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Sai",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Water"
+      ],
+      "None",
+      "Kazekage Rescue Mission"
+    ],
+    [
+      "Sakumo Hatake",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [],
+      "None",
+      "Pain's Assault"
+    ],
+    [
+      "Sakura Haruno",
+      "Female",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Water"
+      ],
+      "Medical-nin",
+      "Prologue"
+    ],
+    [
+      "Samui",
+      "Female",
+      "Kumo",
+      "None",
+      "None",
+      [],
+      "None",
+      "Pain's Assault"
+    ],
+    [
+      "Sasori",
+      "Male",
+      [
+        "Akatsuki",
+        "Suna"
+      ],
+      "Ninjutsu",
+      "None",
+      [],
+      "Missing-nin",
+      "Kazekage Rescue Mission"
+    ],
+    [
+      "Sasuke Uchiha",
+      "Male",
+      [
+        "Akatsuki",
+        "Konoha",
+        "Oto"
+      ],
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Missing-nin",
+      "Prologue"
+    ],
+    [
+      "Shikaku Nara",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [],
+      "None",
+      "Konoha Crush"
+    ],
+    [
+      "Shikamaru Nara",
+      "Male",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [
+        "Earth",
+        "Fire"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Shima",
+      "Female",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu"
+      ],
+      "None",
+      [
+        "Fire",
+        "Wind"
+      ],
+      [
+        "Sage",
+        "Summon"
+      ],
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Shino Aburame",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire"
+      ],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Shisui Uchiha",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Dôjutsu",
+      [
+        "Fire",
+        "Lightning",
+        "Wind"
+      ],
+      "None",
+      "Five Kage Summit"
+    ],
+    [
+      "Shizune",
+      "Female",
+      "Konoha",
+      "Ninjutsu",
+      "None",
+      [],
+      "Medical-nin",
+      "Search for Tsunade"
+    ],
+    [
+      "Suigetsu Hōzuki",
+      "Male",
+      [
+        "Akatsuki",
+        "Kiri",
+        "Oto"
+      ],
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Itachi Pursuit Mission"
+    ],
+    [
+      "Tayuya",
+      "Female",
+      "Oto",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Temari",
+      "Female",
+      "Suna",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      "Wind",
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Ten-Tails",
+      "Other",
+      "None",
+      "Ninjutsu",
+      "Nature Transformation",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "Tailed Beast",
+      "Five Kage Summit"
+    ],
+    [
+      "Tenten",
+      "Female",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [],
+      "None",
+      "Chūnin Exams"
+    ],
+    [
+      "Teuchi",
+      "Male",
+      "Konoha",
+      "None",
+      "None",
+      [],
+      "None",
+      "Prologue"
+    ],
+    [
+      "Tobirama Senju",
+      "Male",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Konoha Crush"
+    ],
+    [
+      "Tsunade",
+      "Female",
+      "Konoha",
+      [
+        "Genjutsu",
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      [
+        "Earth",
+        "Fire",
+        "Lightning",
+        "Water"
+      ],
+      "Medical-nin",
+      "Search for Tsunade"
+    ],
+    [
+      "Utakata",
+      "Male",
+      "Kiri",
+      "Ninjutsu",
+      "None",
+      "Water",
+      [
+        "Jinchūriki",
+        "Missing-nin"
+      ],
+      "Fourth Shinobi World War: Countdown"
+    ],
+    [
+      "Yagura Karatachi",
+      "Male",
+      "Kiri",
+      "Ninjutsu",
+      "None",
+      [
+        "Water",
+        "Wind"
+      ],
+      "Jinchūriki",
+      "Five Kage Summit"
+    ],
+    [
+      "Yahiko",
+      "Male",
+      [
+        "Akatsuki",
+        "Ame"
+      ],
+      "Ninjutsu",
+      "None",
+      [
+        "Fire",
+        "Water",
+        "Wind"
+      ],
+      "None",
+      "Tale of Jiraiya the Gallant"
+    ],
+    [
+      "Yamato",
+      "Male",
+      "Konoha",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "Nature Transformation",
+      [
+        "Earth",
+        "Water"
+      ],
+      "None",
+      "Tenchi Bridge Reconnaissance Mission"
+    ],
+    [
+      "Yugito Nii",
+      "Female",
+      "Kumo",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      "Fire",
+      "Jinchūriki",
+      "Akatsuki Suppression Mission"
+    ],
+    [
+      "Zabuza Momochi",
+      "Male",
+      "Kiri",
+      [
+        "Ninjutsu",
+        "Taijutsu"
+      ],
+      "None",
+      "Water",
+      [
+        "Mercenary Ninja",
+        "Missing-nin"
+      ],
+      "Prologue"
+    ]
+  ]
+}
