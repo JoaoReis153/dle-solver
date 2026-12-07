@@ -3,7 +3,19 @@ VENV   := venv
 PYTHON := $(VENV)/bin/python
 MARKER := $(VENV)/.requirements_installed
 
-.PHONY: setup run load clean
+.DEFAULT_GOAL := help
+
+.PHONY: help setup solve scrape clean
+
+help:
+	@echo "Usage:"
+	@echo "  make solve [IDS=\"1 2 4\"]   Solve games (prompts if IDS is omitted)"
+	@echo "  make scrape [IDS=\"1 2 4\"]  Scrape game data (prompts if IDS is omitted)"
+	@echo "  make setup                Create the venv and install dependencies"
+	@echo "  make clean                Remove the venv and __pycache__"
+	@echo
+	@echo "URL IDs:"
+	@python3 -c 'from sites import URLS_BY_ID; [print(f"  {i} - {url}") for i, url in URLS_BY_ID.items()]'
 
 setup: $(MARKER)
 
@@ -14,10 +26,10 @@ $(MARKER): requirements.txt
 	$(PYTHON) -m pip install -r requirements.txt
 	@touch $@
 
-run: setup
+solve: setup
 	@$(PYTHON) main.py $(IDS)
 
-load: setup
+scrape: setup
 	@$(PYTHON) refresh.py $(IDS)
 
 clean:

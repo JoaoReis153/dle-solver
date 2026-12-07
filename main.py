@@ -61,7 +61,7 @@ def _print_database_status(url_id, url):
     if not file_path.exists():
         print(f"[{url_id}] {url}")
         print(f"    Database file missing: {file_path.name}")
-        print("    Run `make load` to create or update this database file.")
+        print("    Run `make scrape` to create or update this database file.")
         return False
 
     print(f"[{url_id}] {url}")
